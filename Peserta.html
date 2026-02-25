@@ -1,0 +1,681 @@
+<!doctype html>
+<html lang="id">
+  <head>
+    <meta charset="UTF-8" />
+    <title>Evaluasi Pengajar | KAI</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+
+    <style>
+:root {
+  --primary:#2f2a78;
+  --primary2:#3a348c;
+  --accent:#b75b4a;
+  --card:#ffffff;
+  --text:#263238;
+}
+
+*{
+  box-sizing:border-box;
+  margin:0;
+  padding:0;
+}
+
+body{
+  font-family:"Segoe UI",Arial,sans-serif;
+  background:linear-gradient(
+    180deg,
+    #ffffff 0%,
+    #f8f7ff 50%,
+    #ededed 100%
+  );
+  color:var(--text);
+  min-height:100vh;
+}
+
+/* ===== HEADER ===== */
+.header{
+  color:#fff;
+  padding:60px 20px;
+  text-align:center;
+}
+
+.header h1 {
+  font-size: 36px;
+  margin-bottom: 15px;
+  font-weight: 700;
+  letter-spacing: 0.5px;
+}
+
+.header p {
+  font-size: 16px;
+  opacity: 0.95;
+  line-height: 1.6;
+}
+
+/* ===== HEADER PUTIH DENGAN LOGO ===== */
+.header-wrapper{
+  background:#ffffff;
+  border-radius:20px;
+  padding:30px 40px;
+  margin:40px auto 0;
+  max-width:760px;   /* samakan dengan .container */
+  box-shadow:0 20px 45px rgba(0,0,0,0.25);
+}
+
+.header-inner{
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+}
+
+.logo-left img{
+  height:60px;
+}
+
+.logo-right img{
+  height:50px;
+}
+
+.header-center{
+  text-align:center;
+  flex:1;
+}
+
+.header-center h1{
+  font-size:28px;
+  margin-bottom:8px;
+}
+
+.header-center p{
+  font-size:14px;
+  line-height:1.5;
+}
+
+/* ===== CARD ===== */
+.container{
+  max-width:760px;
+  background:rgba(255,255,255,0.96);
+  backdrop-filter:blur(12px);
+  margin: 25px auto 60px;
+  padding:35px;
+  border-radius:24px;
+  box-shadow:0 30px 60px rgba(0,0,0,0.25);
+  position:relative;
+  z-index:2;
+}
+
+.hidden{display:none;}
+
+.section{
+  margin-bottom:20px;
+}
+
+.section-title {
+  font-size: 18px;
+  font-weight: 600;
+  margin: 25px 0 15px; /* atas kanan-kiri bawah */
+  border-left: 5px solid #1565c0;
+  padding-left: 12px;
+  color: #0b3c8a;
+}
+
+.radio-group {
+  margin-top: 10px;
+}
+
+.radio-group label {
+  display: block;
+  margin-bottom: 8px;
+  font-weight: normal;
+}
+
+label{
+  font-weight:600;
+  margin-top:15px;
+  display:block;
+}
+
+input[type="text"],select,textarea{
+  width:100%;
+  margin-top:6px;
+  padding:12px 14px;
+  border-radius:12px;
+  border:1px solid #ddd;
+  font-size:14px;
+}
+
+button{
+  width:100%;
+  margin-top:20px;
+  padding:14px;
+  font-size:16px;
+  border-radius:14px;
+  border:none;
+  cursor:pointer;
+  font-weight:600;
+  transition:0.3s;
+}
+
+#loginPage button{
+  background:#1565c0;
+  color:white;
+}
+
+#loginPage button:hover{
+  background:#0d47a1;
+  transform:translateY(-2px);
+}
+
+button[type="submit"]{
+  background:#0b3c8a;
+  color:white;
+}
+
+.logout{
+  background:#ff781e;
+  color:white;
+}
+
+.tanggal-box{
+  background:#eef3fb;
+  font-weight:600;
+  text-align:center;
+}
+
+/* kanan */
+.pattern span:nth-child(1){width:40px;height:40px;top:10%;right:8%;}
+.pattern span:nth-child(2){width:25px;height:25px;top:25%;right:15%;}
+.pattern span:nth-child(3){width:35px;height:35px;top:45%;right:6%;}
+.pattern span:nth-child(4){width:20px;height:20px;top:65%;right:18%;}
+.pattern span:nth-child(5){width:30px;height:30px;bottom:10%;right:10%;}
+
+/* kiri */
+.pattern span:nth-child(6){width:35px;height:35px;top:15%;left:8%;}
+.pattern span:nth-child(7){width:20px;height:20px;top:30%;left:18%;}
+.pattern span:nth-child(8){width:28px;height:28px;top:55%;left:6%;}
+.pattern span:nth-child(9){width:22px;height:22px;top:75%;left:15%;}
+.pattern span:nth-child(10){width:30px;height:30px;bottom:12%;left:10%;}
+/* ===== SUCCESS OVERLAY ===== */
+.overlay{
+  position:fixed;
+  top:0;
+  left:0;
+  width:100%;
+  height:100%;
+  background:rgba(0,0,0,0.6);
+  backdrop-filter:blur(6px);
+  display:none;
+  align-items:center;
+  justify-content:center;
+  z-index:9999;
+}
+
+.success-card{
+  background:white;
+  padding:60px 50px;
+  border-radius:25px;
+  text-align:center;
+  box-shadow:0 30px 60px rgba(0,0,0,0.3);
+}
+
+.success-card h2{
+  margin-top:20px;
+  color:#2f2a78;
+}
+
+.success-card p{
+  margin:15px 0 30px;
+  color:#555;
+}
+
+.success-card button{
+  background:#023f85;
+  color:white;
+  padding:12px 25px;
+  border-radius:10px;
+  border:none;
+  cursor:pointer;
+}
+
+.checkmark{
+  width:90px;
+  height:90px;
+  border-radius:50%;
+  background:#4caf50;
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  font-size:42px;
+  color:white;
+  margin:auto;
+}
+
+/* Tombol Isi Lagi */
+.btn-ulang{
+  background:#1565c0;   /* Biru */
+  color:white;
+}
+
+.btn-ulang:hover{
+  background:#0d47a1;
+  transform:translateY(-2px);
+}
+
+/* Tombol Logout (lebih tegas / beda warna) */
+.logout{
+  background:#d32f2f;   /* Merah */
+  color:white;
+}
+
+.logout:hover{
+  background:#b71c1c;
+  transform:translateY(-2px);
+}
+
+/* Tombol Utama */
+.btn-primary{
+  background:#0b3c8a;
+  color:white;
+  border:none;
+}
+
+.btn-primary:hover{
+  background:#082c66;
+  transform:translateY(-2px);
+}
+
+/* Tombol Sekunder */
+.btn-secondary{
+  background:white;
+  color:#0b3c8a;
+  border:2px solid #0b3c8a;
+}
+
+.btn-secondary:hover{
+  background:#f0f4ff;
+  transform:translateY(-2px);
+}
+
+</style>
+
+    </style>
+  </head>
+
+<div class="header-wrapper">
+  <div class="header-inner">
+
+    <div class="logo-left">
+      <img src="kai.png" alt="Logo KAI">
+    </div>
+
+    <div class="header-center">
+      <h1>Evaluasi Kepuasan Pengajar</h1>
+      <p>
+        Program Pendidikan dan Pelatihan<br>
+        PT Kereta Api Indonesia (Persero)<br>
+        Agus Suroto Corporate University – Tahun 2026
+      </p>
+    </div>
+
+    <div class="logo-right">
+      <img src="operation.png" alt="Operation Safety Academy">
+    </div>
+
+  </div>
+</div>
+
+
+    <!-- LOGIN -->
+
+    <!-- FORM -->
+     <div class="container">
+
+      <form id="evaluasiForm">
+
+<div class="section">
+  <div class="section-title">Identitas Peserta</div>
+  <p><strong>Nama:</strong> <span id="pesertaNama"></span></p>
+  <p><strong>NIPP:</strong> <span id="pesertaNIPP"></span></p>
+</div>
+
+       <input type="hidden" name="nama_peserta" id="namaHidden" />
+<input type="hidden" name="nipp_peserta" id="nippHidden" />
+<input type="hidden" name="pengajar_final" id="pengajarHidden" />
+<input type="hidden" name="tanggal_pengisian" id="tanggalHidden" />
+
+        <div class="section">
+        <div class="section-title">Nama Diklat</div>
+
+        <select id="diklatSelect" name="nama_diklat" required>
+  <option value="">Memuat Diklat...</option>
+</select>
+
+          <div class="section-title">Angkatan</div>
+
+<select name="angkatan" id="angkatanSelect" required>
+  <option value="">-- Pilih Angkatan --</option>
+  <option value="Angkatan 1">Angkatan 1</option>
+  <option value="Angkatan 2">Angkatan 2</option>
+  <option value="Angkatan 3">Angkatan 3</option>
+  <option value="Angkatan 4">Angkatan 4</option>
+  <option value="Angkatan 5">Angkatan 5</option>
+  <option value="Angkatan 6">Angkatan 6</option>
+  <option value="Angkatan 7">Angkatan 7</option>
+  <option value="Angkatan 8">Angkatan 8</option>
+  <option value="Angkatan 9">Angkatan 9</option>
+  <option value="Angkatan 10">Angkatan 10</option>
+  <option value="None">None</option>
+</select>
+
+    <div class="section">
+  <div class="section-title">Pengajar</div>
+
+
+         <select id="pengajarSelect" name="pengajar" required>
+  <option value="">Pilih Pengajar</option>
+</select>
+
+<div class="section">
+  <div class="section-title">Mata Latih</div>
+
+  <select name="mata_latih" id="mataLatihSelect" required>
+    <option value="">-- Pilih Mata Latih --</option>
+  </select>
+
+</div>
+
+        <div class="section">
+          <div class="section-title">Penilaian</div>
+
+        <label>Pengetahuan Pengajar Terhadap Materi yang Diajarkan</label>
+        <select name="nilai_pengetahuan" required>
+          <option value="">-- Pilih --</option>
+          <option>Sangat Tidak Puas</option>
+          <option>Tidak Puas</option>
+          <option>Cukup Puas</option>
+          <option>Puas</option>
+          <option>Sangat Puas</option>
+        </select>
+
+        <label>Kemampuan dalam Menjelaskan Materi Pelajaran</label>
+        <select name="nilai_penjelasan" required>
+          <option value="">-- Pilih --</option>
+          <option>Sangat Tidak Puas</option>
+          <option>Tidak Puas</option>
+          <option>Cukup Puas</option>
+          <option>Puas</option>
+          <option>Sangat Puas</option>
+        </select>
+
+        <label>Kemampuan Melibatkan Partisipasi Peserta dalam Proses Pembelajaran</label>
+        <select name="nilai_partisipasi" required>
+          <option value="">-- Pilih --</option>
+          <option>Sangat Tidak Puas</option>
+          <option>Tidak Puas</option>
+          <option>Cukup Puas</option>
+          <option>Puas</option>
+          <option>Sangat Puas</option>
+        </select>
+
+        <label>Kemampuan dalam Menanggapi Permasalahan dan Pertanyaan Peserta</label>
+        <select name="nilai_tanya_jawab" required>
+          <option value="">-- Pilih --</option>
+          <option>Sangat Tidak Puas</option>
+          <option>Tidak Puas</option>
+          <option>Cukup Puas</option>
+          <option>Puas</option>
+          <option>Sangat Puas</option>
+        </select>
+
+        <label>Kemampuan Mengendalikan Penggunaan Waktu</label>
+        <select name="nilai_waktu" required>
+          <option value="">-- Pilih --</option>
+          <option>Sangat Tidak Puas</option>
+          <option>Tidak Puas</option>
+          <option>Cukup Puas</option>
+          <option>Puas</option>
+          <option>Sangat Puas</option>
+        </select>
+
+        <label>Kemampuan untuk Menguasai Ruang Kelas</label>
+        <select name="nilai_kelas" required>
+          <option value="">-- Pilih --</option>
+          <option>Sangat Tidak Puas</option>
+          <option>Tidak Puas</option>
+          <option>Cukup Puas</option>
+          <option>Puas</option>
+          <option>Sangat Puas</option>
+        </select>
+
+        <label>Pengajar Menyusun Program Pembelajaran Secara Terstruktur dan Sistematis</label>
+        <select name="nilai_struktur" required>
+          <option value="">-- Pilih --</option>
+          <option>Sangat Tidak Puas</option>
+          <option>Tidak Puas</option>
+          <option>Cukup Puas</option>
+          <option>Puas</option>
+          <option>Sangat Puas</option>
+        </select>
+
+        <label>Kemampuan Pengajar untuk Memotivasi Peserta</label>
+        <select name="nilai_motivasi" required>
+          <option value="">-- Pilih --</option>
+          <option>Sangat Tidak Puas</option>
+          <option>Tidak Puas</option>
+          <option>Cukup Puas</option>
+          <option>Puas</option>
+          <option>Sangat Puas</option>
+        </select>
+
+        <label>Penggunaan Media untuk Kelancaran Pembelajaran</label>
+        <select name="nilai_media" required>
+          <option value="">-- Pilih --</option>
+          <option>Sangat Tidak Puas</option>
+          <option>Tidak Puas</option>
+          <option>Cukup Puas</option>
+          <option>Puas</option>
+          <option>Sangat Puas</option>
+        </select>
+
+        <label>Bentuk dan Metode Evaluasi yang Digunakan</label>
+        <select name="nilai_evaluasi" required>
+          <option value="">-- Pilih --</option>
+          <option>Sangat Tidak Puas</option>
+          <option>Tidak Puas</option>
+          <option>Cukup Puas</option>
+          <option>Puas</option>
+          <option>Sangat Puas</option>
+        </select>
+
+         <div class="section">
+          <div class="section-title">Umpan Balik</div>
+
+          <label>Kritik dan Saran</label>
+          <textarea name="kritik" rows="4"></textarea>
+
+          <label>Inspirasi yang Anda Dapatkan</label>
+          <textarea name="inspirasi" rows="4"></textarea>
+        </div>
+
+        <button type="submit">Kirim Evaluasi</button>
+       <button type="button" class="logout" onclick="window.location.href='login_peserta.html'">
+  Kembali
+</button>
+
+      </form>
+    </div>
+
+    <!-- SUCCESS -->
+    <div class="overlay" id="successOverlay">
+  <div class="success-card">
+    <div class="checkmark">✔</div>
+    <h2>Evaluasi Berhasil Dikirim</h2>
+    <p>Terima kasih atas partisipasi Anda.</p>
+
+    <div style="margin-top:30px; display:flex; flex-direction:column; gap:12px;">
+
+      <!-- Isi Lagi -->
+      <button onclick="kembaliKeAwal()">
+        Isi Evaluasi Lagi
+      </button>
+
+      <!-- Kembali ke Beranda -->
+      <button onclick="window.location.href='login_peserta.html'">
+        Kembali ke Beranda
+      </button>
+
+    </div>
+  </div>
+</div>
+ <script>
+document.addEventListener("DOMContentLoaded", function () {
+
+  const WEB_APP_URL = "https://script.google.com/macros/s/AKfycbyXHf820sZA4golG_3-suxNx21K0Ik_UzrVTpPKuEsj7tgaIFtrnNeyOHmClReR-N7G/exec";
+
+  // ==========================
+  // 1️⃣ AMBIL DATA LOGIN
+  // ==========================
+  const nama = localStorage.getItem("namaPeserta");
+  const nipp = localStorage.getItem("nippPeserta");
+
+  if (!nama || !nipp) {
+    window.location.href = "login.html";
+    return;
+  }
+
+  document.getElementById("pesertaNama").innerText = nama;
+  document.getElementById("pesertaNIPP").innerText = nipp;
+  document.getElementById("namaHidden").value = nama;
+  document.getElementById("nippHidden").value = nipp;
+
+  // ==========================
+  // 2️⃣ TANGGAL OTOMATIS
+  // ==========================
+  const today = new Date();
+  const formattedDate = today.toLocaleDateString("id-ID", {
+    weekday: "long",
+    year: "numeric",
+    month: "long",
+    day: "numeric",
+  });
+
+  document.getElementById("tanggalHidden").value = formattedDate;
+
+  // ==========================
+  // 3️⃣ LOAD MASTER DATA
+  // ==========================
+  const diklatSelect = document.getElementById("diklatSelect");
+  const mataLatihSelect = document.getElementById("mataLatihSelect");
+  const pengajarSelect = document.getElementById("pengajarSelect");
+
+  let masterData = [];
+  let pengajarData = [];
+
+  fetch(WEB_APP_URL + "?action=getData")   // ✅ WAJIB pakai action
+    .then(res => res.json())
+    .then(data => {
+
+      if (data.status !== "success") {
+        alert("Gagal memuat data master");
+        return;
+      }
+
+      masterData = data.master || [];
+      pengajarData = data.pengajar || [];
+
+      // Load Diklat
+      const diklatList = [...new Set(masterData.map(d => d.nama_diklat))];
+      diklatSelect.innerHTML = '<option value="">-- Pilih Diklat --</option>';
+
+      diklatList.forEach(d => {
+        const opt = document.createElement("option");
+        opt.value = d;
+        opt.textContent = d;
+        diklatSelect.appendChild(opt);
+      });
+
+      // Load Pengajar
+      pengajarSelect.innerHTML = '<option value="">-- Pilih Pengajar --</option>';
+
+      pengajarData.forEach(p => {
+        const opt = document.createElement("option");
+        opt.value = p;
+        opt.textContent = p;
+        pengajarSelect.appendChild(opt);
+      });
+
+    })
+    .catch(() => {
+      alert("Server tidak dapat diakses.");
+    });
+
+  // ==========================
+  // 4️⃣ FILTER MATA LATIH
+  // ==========================
+  diklatSelect.addEventListener("change", function () {
+
+    const selected = this.value;
+
+    mataLatihSelect.innerHTML = '<option value="">-- Pilih Mata Latih --</option>';
+
+    if (!selected) return;
+
+    const filtered = masterData.filter(d => d.nama_diklat === selected);
+    const mataList = [...new Set(filtered.map(d => d.mata_latih))];
+
+    mataList.forEach(m => {
+      const opt = document.createElement("option");
+      opt.value = m;
+      opt.textContent = m;
+      mataLatihSelect.appendChild(opt);
+    });
+  });
+
+  // ==========================
+  // 5️⃣ SUBMIT EVALUASI
+  // ==========================
+  const form = document.getElementById("evaluasiForm");
+
+  form.addEventListener("submit", function (e) {
+
+    e.preventDefault();
+
+    const formData = new FormData(form);
+
+    // ✅ WAJIB tambahkan action
+    formData.append("action", "submit");
+
+    fetch(WEB_APP_URL, {
+      method: "POST",
+      body: formData
+    })
+    .then(res => res.json())
+    .then(response => {
+
+      if (response.status === "success") {
+
+        document.getElementById("successOverlay").style.display = "flex";
+        form.reset();
+
+      } else {
+        alert(response.message || "Gagal menyimpan data");
+      }
+
+    })
+    .catch(() => {
+      alert("Terjadi kesalahan saat mengirim data.");
+    });
+
+  });
+
+});
+
+function kembaliKeAwal() {
+  document.getElementById("successOverlay").style.display = "none";
+}
+function logout() {
+  localStorage.removeItem("namaPeserta");
+  localStorage.removeItem("nippPeserta");
+  window.location.href = "index.html";
+}
+</script>

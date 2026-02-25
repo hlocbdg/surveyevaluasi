@@ -1,0 +1,699 @@
+<!doctype html>
+<html>
+  <head>
+    <title>Dashboard Evaluasi Pengajar</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/chartjs-plugin-datalabels@2"></script>
+
+    <style>
+      :root {
+        --kai-blue-dark: #1a1660;
+        --kai-blue: #2f2a78;
+        --kai-blue-light: #3d3798;
+        --kai-orange: #f37021;
+      }
+
+      body {
+        font-family: "Segoe UI", Arial;
+        margin: 0;
+        padding: 50px 30px;
+        background: linear-gradient(180deg, #3b3698 0%, #2a2575 50%, #17135a 100%);
+        min-height: 100vh;
+        overflow-x: hidden;
+        position: relative;
+      }
+
+      /* Glow background */
+      body::before {
+        content: "";
+        position: absolute;
+        width: 300px;
+        height: 300px;
+        background: var(--kai-orange);
+        border-radius: 50%;
+        top: -120px;
+        right: -120px;
+        opacity: 0.18;
+        filter: blur(40px);
+      }
+
+      body::after {
+        content: "";
+        position: absolute;
+        width: 250px;
+        height: 250px;
+        background: #ff8c42;
+        border-radius: 50%;
+        bottom: -100px;
+        left: -100px;
+        opacity: 0.15;
+        filter: blur(40px);
+      }
+
+      /* Container utama */
+      .container {
+        max-width: 1100px;
+        margin: auto;
+        position: relative;
+        z-index: 2;
+      }
+
+      /* Logo */
+      .logo-group {
+        display: flex;
+        justify-content: center;
+        align-items: center;
+        gap: 25px;
+        margin-bottom: 30px;
+      }
+
+      .logo-group img:first-child {
+        max-height: 65px;
+      }
+
+      .logo-group img:last-child {
+        max-height: 55px;
+      }
+
+      .divider {
+        width: 2px;
+        height: 55px;
+        background: rgba(255, 255, 255, 0.3);
+      }
+
+      h1 {
+        color: white;
+        text-align: center;
+        font-size: 30px;
+        margin-bottom: 10px;
+      }
+
+      .subheader {
+        text-align: center;
+        color: rgba(255, 255, 255, 0.9);
+        margin-bottom: 40px;
+        font-size: 15px;
+      }
+
+      .card {
+        background: white;
+        padding: 25px 30px;
+        border-radius: 20px;
+        margin-bottom: 25px;
+        box-shadow: 0 20px 40px rgba(0, 0, 0, 0.25);
+      }
+
+      h3 {
+        margin: 0;
+        color: var(--kai-blue);
+      }
+
+      select {
+        padding: 10px;
+        border-radius: 10px;
+        margin-top: 10px;
+        width: 300px;
+        border: 1px solid #ddd;
+      }
+
+      canvas {
+        max-height: 600px;
+      }
+
+      .footer {
+        text-align: center;
+        margin-top: 20px;
+        font-size: 13px;
+        color: rgba(255, 255, 255, 0.8);
+      }
+
+      .header {
+        margin-bottom: 50px;
+      }
+
+      .header-inner {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+      }
+
+      .logo-left img {
+        height: 65px;
+      }
+
+      .logo-right img {
+        height: 55px;
+      }
+
+      .header-center {
+        text-align: center;
+        flex: 1;
+      }
+
+      .header-center h1 {
+        color: white;
+        font-size: 34px;
+        margin-bottom: 10px;
+      }
+
+      .header-center p {
+        color: rgba(255, 255, 255, 0.9);
+        font-size: 16px;
+        line-height: 1.6;
+      }
+
+      /* ===== HEADER PUTIH ===== */
+      .header-wrapper {
+        background: #ffffff;
+        border-radius: 20px;
+        padding: 30px 50px;
+        margin-bottom: 45px;
+        box-shadow: 0 20px 45px rgba(0, 0, 0, 0.25);
+        border-bottom: 5px solid #f37021; /* aksen KAI */
+      }
+
+      .header-inner {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+      }
+
+      /* Logo */
+      .logo-left img {
+        height: 60px;
+      }
+
+      .logo-right img {
+        height: 50px;
+      }
+
+      /* Tengah */
+      .header-center {
+        text-align: center;
+        flex: 1;
+      }
+
+      .header-center h1 {
+        color: #2f2a78;
+        font-size: 32px;
+        margin-bottom: 8px;
+      }
+
+      .header-center p {
+        color: #444;
+        font-size: 15px;
+        line-height: 1.6;
+      }
+
+      .filter-card {
+        background: white;
+        padding: 30px;
+        border-radius: 20px;
+        margin-bottom: 30px;
+        box-shadow: 0 15px 35px rgba(0, 0, 0, 0.15);
+      }
+
+      .filter-title {
+        font-size: 20px;
+        font-weight: 600;
+        color: #2f2a78;
+        margin-bottom: 20px;
+      }
+
+      .filter-group {
+        display: flex;
+        gap: 20px;
+        flex-wrap: wrap;
+      }
+
+      .filter-group select {
+        flex: 1;
+        min-width: 250px;
+        padding: 14px 18px;
+        border-radius: 14px;
+        border: 1px solid #ddd;
+        font-size: 14px;
+        background: #f7f8fc;
+        transition: all 0.25s ease;
+        cursor: pointer;
+      }
+
+      .filter-group select:hover {
+        border-color: #f37021;
+        box-shadow: 0 5px 15px rgba(243, 112, 33, 0.25);
+      }
+
+      .filter-group select:focus {
+        outline: none;
+        border-color: #f37021;
+        background: white;
+        box-shadow: 0 0 0 3px rgba(243, 112, 33, 0.2);
+      }
+
+      body::before,
+      body::after {
+        pointer-events: none;
+        z-index: 0;
+      }
+
+      .header-wrapper,
+      .card {
+        position: relative;
+        z-index: 2;
+      }
+
+      html,
+      body {
+        height: 115%;
+      }
+
+      html {
+        background: linear-gradient(180deg, #ffffff 0%, #f6f6ff 50%, #ebebeb 100%);
+      }
+
+      body {
+        min-height: 100vh;
+        background: transparent;
+      }
+
+      .card canvas {
+        width: 100% !important;
+      }
+
+      /* Tombol tampilkan link */
+      .link-btn {
+        background: #2f2a78;
+        color: white;
+        border: none;
+        padding: 12px 20px;
+        border-radius: 12px;
+        cursor: pointer;
+        font-weight: 600;
+        transition: 0.3s;
+      }
+
+      .link-btn:hover {
+        background: #1a1660;
+        transform: translateY(-2px);
+      }
+
+      /* Link yang tampil */
+      .generated-link {
+        display: inline-block;
+        margin-top: 10px;
+        padding: 10px 18px;
+        background: #f37021;
+        color: white;
+        border-radius: 10px;
+        text-decoration: none;
+        font-weight: 600;
+        transition: 0.3s;
+      }
+
+      .generated-link:hover {
+        background: #d85c12;
+      }
+
+      /* Logout bawah */
+      .logout-bottom {
+        background: #e53935;
+        color: white;
+        border: none;
+        padding: 12px 25px;
+        border-radius: 12px;
+        font-weight: 600;
+        cursor: pointer;
+        transition: 0.3s;
+      }
+
+      .logout-bottom:hover {
+        background: #b71c1c;
+        transform: translateY(-2px);
+      }
+    </style>
+  </head>
+
+  <div class="header-wrapper">
+    <div class="header-inner">
+      <div class="logo-left">
+        <img src="kai.png" alt="Logo KAI" />
+      </div>
+
+      <div class="header-center">
+        <h1>Dashboard Rekapitulasi</h1>
+        <p>
+          Evaluasi Kepuasan Pengajar<br />
+          PT Kereta Api Indonesia (Persero)
+        </p>
+      </div>
+
+      <div class="logo-right">
+        <img src="operation.png" alt="Operation Safety Academy" />
+      </div>
+    </div>
+  </div>
+
+  <div class="card">
+    <h3>Total Responden: <span id="total"></span></h3>
+  </div>
+
+  <div class="card">
+    <h3>Filter Data</h3>
+    <br />
+
+    <select id="filterDiklat">
+      <option value="ALL">Semua Diklat</option>
+    </select>
+
+    <select id="filterAngkatan">
+      <option value="ALL">Semua Angkatan</option>
+    </select>
+
+    <select id="filterPengajar">
+      <option value="ALL">Semua Pengajar</option>
+    </select>
+  </div>
+
+  <div class="card">
+    <canvas id="chart"></canvas>
+  </div>
+
+  <div class="card">
+    <h3>Rata-rata Keseluruhan</h3>
+    <canvas id="overallChart"></canvas>
+  </div>
+
+  <div class="card" style="text-align: center">
+    <h3>Link Google Sheet</h3>
+    <br />
+
+    <br /><br />
+
+    <a href="https://docs.google.com/spreadsheets/d/1uWCa7R542ZWZX66cnzKuXbz0SOmR9Ujzw46cxEjXIDI/edit?gid=0#gid=0" target="_blank" class="link-btn"> Buka Google Sheet </a>
+
+    <div id="linkContainer" style="margin-top: 20px"></div>
+
+    <hr style="margin: 30px 0" />
+
+    <a href="login_admin.html" class="logout-bottom" onclick="logout()"> Logout </a>
+  </div>
+
+  <script src="LOGIN.JS"></script>
+
+  <script>
+    (function () {
+      const isLoggedIn = localStorage.getItem("isLoggedIn");
+
+      if (isLoggedIn !== "true") {
+        window.location.href = "index.html";
+      }
+    })();
+  </script>
+
+  <script>
+    const WEB_APP_URL = "https://script.google.com/macros/s/AKfycbyXHf820sZA4golG_3-suxNx21K0Ik_UzrVTpPKuEsj7tgaIFtrnNeyOHmClReR-N7G/exec";
+
+    let globalData = [];
+    let chartInstance = null;
+    let overallChartInstance = null;
+
+    fetch(WEB_APP_URL + "?action=getRekap")
+      .then((res) => res.json())
+      .then((response) => {
+        if (response.status !== "success") {
+          alert("Gagal memuat data rekap");
+          return;
+        }
+
+        globalData = response.data;
+
+        const diklatSet = new Set();
+        const angkatanSet = new Set();
+        const pengajarSet = new Set();
+
+        globalData.forEach((row) => {
+          if (row.nama_diklat) diklatSet.add(row.nama_diklat.trim());
+          if (row.angkatan) angkatanSet.add(row.angkatan.toString().trim());
+          if (row.pengajar) pengajarSet.add(row.pengajar.trim());
+        });
+
+        const selectDiklat = document.getElementById("filterDiklat");
+        diklatSet.forEach((d) => {
+          const opt = document.createElement("option");
+          opt.value = d;
+          opt.textContent = d;
+          selectDiklat.appendChild(opt);
+        });
+
+        const selectAngkatan = document.getElementById("filterAngkatan");
+        angkatanSet.forEach((a) => {
+          const opt = document.createElement("option");
+          opt.value = a;
+          opt.textContent = a;
+          selectAngkatan.appendChild(opt);
+        });
+
+        const selectPengajar = document.getElementById("filterPengajar");
+        pengajarSet.forEach((p) => {
+          const opt = document.createElement("option");
+          opt.value = p;
+          opt.textContent = p;
+          selectPengajar.appendChild(opt);
+        });
+
+        renderChart();
+      })
+      .catch((err) => {
+        console.error(err);
+        alert("Server tidak dapat diakses");
+      });
+
+    function renderChart() {
+      const selectedDiklat = document.getElementById("filterDiklat").value;
+      const selectedAngkatan = document.getElementById("filterAngkatan").value;
+      const selectedPengajar = document.getElementById("filterPengajar").value;
+
+      let rekap = {};
+      let overallTotal = 0;
+      let overallCount = 0;
+      let totalFiltered = 0;
+
+      globalData.forEach((row) => {
+        const namaDiklat = (row.nama_diklat || "").trim();
+        const angkatan = (row.angkatan || "").toString().trim();
+        const pengajar = (row.pengajar || "").trim();
+
+        if (selectedDiklat !== "ALL" && namaDiklat !== selectedDiklat) return;
+        if (selectedAngkatan !== "ALL" && angkatan !== selectedAngkatan) return;
+        if (selectedPengajar !== "ALL" && pengajar !== selectedPengajar) return;
+
+        totalFiltered++;
+
+        const key = pengajar + " | " + (row.mata_latih || "-");
+
+        if (!rekap[key]) rekap[key] = { total: 0, count: 0 };
+
+        let nilaiList = [row.nilai_pengetahuan, row.nilai_penjelasan, row.nilai_partisipasi, row.nilai_tanya_jawab, row.nilai_waktu, row.nilai_kelas, row.nilai_struktur, row.nilai_motivasi, row.nilai_media, row.nilai_evaluasi];
+
+        let totalNilai = 0;
+        let jumlah = 0;
+
+        nilaiList.forEach((n) => {
+          let angka = convertNilai(n);
+          if (angka > 0) {
+            totalNilai += angka;
+            jumlah++;
+          }
+        });
+
+        if (jumlah > 0) {
+          let rata = totalNilai / jumlah;
+
+          overallTotal += rata;
+          overallCount++;
+
+          rekap[key].total += rata;
+          rekap[key].count++;
+        }
+      });
+
+      document.getElementById("total").innerText = totalFiltered;
+
+      let labels = [];
+      let values = [];
+      let colors = []; // ✅ TAMBAHAN
+
+      for (let k in rekap) {
+        let avg = rekap[k].total / rekap[k].count;
+        labels.push(k);
+        values.push(avg.toFixed(2));
+
+        // ✅ WARNA DINAMIS
+        if (avg < 3.5) {
+          colors.push("#e53935"); // merah
+        } else {
+          colors.push("#1565c0"); // biru
+        }
+      }
+      // ===== FIX HEIGHT DINAMIS =====
+      const dynamicHeight = labels.length * 35;
+      document.getElementById("chart").style.height = dynamicHeight + "px";
+
+      // Pastikan numeric
+      values = values.map((v) => Number(v));
+
+      const ctx = document.getElementById("chart").getContext("2d");
+
+      if (chartInstance) chartInstance.destroy();
+
+      chartInstance = new Chart(ctx, {
+        type: "bar",
+        data: {
+          labels: labels,
+          datasets: [
+            {
+              data: values,
+              backgroundColor: colors,
+              borderRadius: 8,
+              barPercentage: 0.8,
+              categoryPercentage: 0.9,
+            },
+          ],
+        },
+        options: {
+          responsive: true,
+          maintainAspectRatio: false,
+          indexAxis: "y",
+          layout: {
+            padding: {
+              left: 20,
+              right: 20,
+              top: 10,
+              bottom: 10,
+            },
+          },
+          scales: {
+            x: {
+              beginAtZero: true,
+              max: 5,
+              grid: {
+                color: "#e0e0e0",
+              },
+            },
+            y: {
+              ticks: {
+                autoSkip: false,
+                padding: 8,
+                font: {
+                  size: 12,
+                },
+              },
+              grid: {
+                display: false,
+              },
+            },
+          },
+          plugins: {
+            legend: { display: false },
+          },
+        },
+      });
+
+      let overallAverage = 0;
+
+      if (overallCount > 0) {
+        overallAverage = overallTotal / overallCount;
+      }
+
+      // Simpan versi presisi 2 angka desimal
+      const overallAverageFixed = parseFloat(overallAverage.toFixed(2));
+
+      const overallCtx = document.getElementById("overallChart").getContext("2d");
+      document.getElementById("overallChart").style.height = "120px";
+      if (overallChartInstance) overallChartInstance.destroy();
+
+      document.getElementById("overallChart").style.height = "300px";
+
+      overallChartInstance = new Chart(overallCtx, {
+        type: "bar",
+        data: {
+          labels: [""],
+          datasets: [
+            {
+              data: [overallAverage],
+              borderRadius: 12,
+              barThickness: 90,
+              backgroundColor: function (context) {
+                const chart = context.chart;
+                const { ctx, chartArea } = chart;
+
+                if (!chartArea) return "#2f2a78";
+
+                // Gradient untuk efek 3D
+                const gradient = ctx.createLinearGradient(0, chartArea.bottom, 0, chartArea.top);
+                gradient.addColorStop(0, "#1f1b5c");
+                gradient.addColorStop(0.5, "#2f2a78");
+                gradient.addColorStop(1, "#4a43c2");
+
+                return gradient;
+              },
+            },
+          ],
+        },
+        options: {
+          responsive: true,
+          maintainAspectRatio: false,
+          scales: {
+            y: {
+              beginAtZero: true,
+              max: 5,
+              grid: {
+                color: "#e0e0e0",
+              },
+            },
+            x: {
+              grid: { display: false },
+              ticks: { display: false },
+            },
+          },
+          plugins: {
+            legend: { display: false },
+            tooltip: { enabled: false },
+          },
+        },
+        plugins: [
+          {
+            id: "valueLabel",
+            afterDatasetsDraw(chart) {
+              const { ctx } = chart;
+              const meta = chart.getDatasetMeta(0);
+              const bar = meta.data[0];
+
+              ctx.save();
+              ctx.font = "bold 26px Segoe UI";
+              ctx.fillStyle = "#2f2a78";
+              ctx.textAlign = "center";
+              ctx.fillText(overallAverage.toFixed(2), bar.x, bar.y - 15);
+              ctx.restore();
+            },
+          },
+        ],
+      });
+    }
+
+    document.getElementById("filterDiklat").addEventListener("change", renderChart);
+    document.getElementById("filterAngkatan").addEventListener("change", renderChart);
+    document.getElementById("filterPengajar").addEventListener("change", renderChart);
+
+    function convertNilai(text) {
+      if (text === "Sangat Tidak Puas") return 1;
+      if (text === "Tidak Puas") return 2;
+      if (text === "Cukup Puas") return 3;
+      if (text === "Puas") return 4;
+      if (text === "Sangat Puas") return 5;
+      return 0;
+    }
+  </script>
+</html>

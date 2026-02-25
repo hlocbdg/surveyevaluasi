@@ -1,0 +1,189 @@
+<style > :root {
+  --kai-blue: #003a8f;
+  --kai-blue-dark: #002f73;
+  --kai-orange: #f37021;
+  --bg-light: #f4f6f8;
+  --border-light: #e0e0e0;
+}
+
+body {
+  font-family: "Segoe UI", Arial, sans-serif;
+  background-color: var(--bg-light);
+  margin: 0;
+  color: #333;
+}
+
+/* ===== HEADER ===== */
+.header {
+  background: linear-gradient(120deg, var(--kai-blue), var(--kai-orange));
+  color: white;
+  padding: 35px 20px;
+  text-align: center;
+}
+
+.header h1 {
+  margin: 0;
+  font-size: 26px;
+  font-weight: 600;
+}
+
+.header p {
+  margin-top: 8px;
+  font-size: 14px;
+  opacity: 0.95;
+}
+
+/* HEADER */
+.header {
+  background: linear-gradient(135deg, #0b3c8a, #1565c0);
+  color: #fff;
+  padding: 40px 20px;
+  text-align: center;
+}
+
+/* LOGO AREA */
+.logo-container {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  gap: 40px;
+  margin-bottom: 20px;
+  flex-wrap: wrap;
+}
+
+.logo {
+  max-height: 80px;
+  height: auto;
+}
+
+/* ===== CONTAINER ===== */
+.container {
+  max-width: 760px;
+  background: white;
+  margin: -30px auto 40px;
+  padding: 32px;
+  border-radius: 12px;
+  box-shadow: 0 10px 25px rgba(0, 0, 0, 0.08);
+  animation: fadeIn 0.4s ease-in-out;
+}
+
+@keyframes fadeIn {
+  from {
+    opacity: 0;
+    transform: translateY(10px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+h2 {
+  margin-top: 0;
+  color: var(--kai-blue);
+}
+
+label {
+  font-weight: 600;
+  display: block;
+  margin-top: 22px;
+  font-size: 14px;
+}
+
+input[type="text"],
+select,
+textarea {
+  width: 100%;
+  padding: 12px;
+  margin-top: 8px;
+  border-radius: 6px;
+  border: 1px solid var(--border-light);
+  font-size: 14px;
+  transition: 0.2s ease;
+}
+
+input:focus,
+select:focus,
+textarea:focus {
+  outline: none;
+  border-color: var(--kai-orange);
+  box-shadow: 0 0 0 2px rgba(243, 112, 33, 0.15);
+}
+
+textarea {
+  resize: vertical;
+}
+
+/* ===== BUTTON ===== */
+button {
+  margin-top: 30px;
+  width: 100%;
+  background: linear-gradient(135deg, var(--kai-blue), var(--kai-orange));
+  color: white;
+  border: none;
+  padding: 14px;
+  font-size: 16px;
+  border-radius: 8px;
+  cursor: pointer;
+  font-weight: 600;
+  transition:
+    transform 0.15s ease,
+    box-shadow 0.15s ease;
+}
+
+button:hover {
+  transform: translateY(-1px);
+  box-shadow: 0 6px 16px rgba(0, 0, 0, 0.15);
+}
+
+/* ===== RADIO GROUP ===== */
+.radio-group {
+  border: 1px solid var(--border-light);
+  border-radius: 8px;
+  padding: 14px;
+  margin-top: 10px;
+  max-height: 190px;
+  overflow-y: auto;
+  background-color: #fafafa;
+}
+
+.radio-group label {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font-weight: normal;
+  margin-top: 8px;
+  font-size: 14px;
+}
+
+input[type="radio"] {
+  accent-color: var(--kai-orange);
+}
+
+/* ===== READONLY ===== */
+.readonly {
+  background-color: #eee;
+  color: #777;
+}
+
+/* ===== LOGOUT ===== */
+.logout {
+  margin-top: 14px;
+  background: #d32f2f;
+}
+
+.logout:hover {
+  background: #b71c1c;
+}
+
+/* ===== UTIL ===== */
+.hidden {
+  display: none;
+}
+
+@media (max-width: 600px) {
+  .container {
+    margin: -20px 16px 30px;
+    padding: 24px;
+  }
+}
